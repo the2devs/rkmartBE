@@ -1,0 +1,422 @@
+{
+  "categories": [
+    {
+      "name": "Packaged Food",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul13202611_09_44AM-1783921198831.png?width=384&format=webp"
+    },
+    {
+      "name": "Dry Fruits & Cereals",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul13202611_06_46AM-1783921023771.png?width=384&format=webp"
+    },
+    {
+      "name": "Baby Care",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_56_04PM-1783851981407.png?width=384&format=webp"
+    },
+    {
+      "name": "Tea, Coffee & Beverages",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_45_27PM-1783851338863.png?width=384&format=webp"
+    },
+    {
+      "name": "Health & OTC",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_32_04PM-1783850611538.png?width=384&format=webp"
+    },
+    {
+      "name": "Dairy, Bread & Frozen",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_13_20PM-1783849439709.png?width=384&format=webp"
+    },
+    {
+      "name": "Bakery & Biscuits",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_08_51PM-1783849151703.png?width=384&format=webp"
+    },
+    {
+      "name": "Oil, Ghee & Masala",
+      "image": "https://cdn2.clevup.in/219726/Gemini_Generated_Image_bcn0d9bcn0d9bcn0-1783840917661.png?width=384&format=webp"
+    },
+    {
+      "name": "Atta, Rice & Dal",
+      "image": "https://cdn2.clevup.in/219726/Gemini_Generated_Image_x74dqpx74dqpx74d-1783841121432.png?width=384&format=webp"
+    },
+    {
+      "name": "Home & Kitchen",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_22_09PM-1783849951826.png?width=384&format=webp"
+    },
+    {
+      "name": "Personal Care",
+      "image": "https://cdn2.clevup.in/219726/ChatGPTImageJul12202603_27_33PM-1783850269184.png?width=384&format=webp"
+    }
+  ],
+  "products": [
+    {
+      "category": "Oil, Ghee & Masala",
+      "name": "Fortune Sunlite Refined Sunflower Oil",
+      "description": "Fortune Sunlite Refined Sunflower Oil is enriched with Vitamins A & D, heart-healthy and ideal for everyday cooking and frying.",
+      "image": "https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "1 L Pouch",
+          "price": 135,
+          "mrp": 175,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "5 L Jar",
+          "price": 257,
+          "mrp": 333,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Atta, Rice & Dal",
+      "name": "Aashirvaad Shudh Chakki Atta",
+      "description": "Made from the finest grains with 0% maida, ensuring soft and fluffy rotis full of natural dietary fibre and nutrients.",
+      "image": "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "1 kg",
+          "price": 245,
+          "mrp": 290,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "5 kg",
+          "price": 466,
+          "mrp": 551,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "10 kg",
+          "price": 698,
+          "mrp": 826,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Oil, Ghee & Masala",
+      "name": "Amul Pure Cow Ghee",
+      "description": "Traditional aroma and rich granular texture made from pure fresh cow milk fat. Enhances flavor of festive dishes.",
+      "image": "https://images.unsplash.com/photo-1631451095765-2c91616fc9e6?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "500 ml",
+          "price": 585,
+          "mrp": 650,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "1 L Tin",
+          "price": 1112,
+          "mrp": 1235,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Tea, Coffee & Beverages",
+      "name": "Tata Tea Gold Royal Blend",
+      "description": "An exquisite blend of gently rolled aromatic long leaves with fine CTC tea, delivering an irresistible rich taste.",
+      "image": "https://images.unsplash.com/photo-1576092768241-dec231879fc3?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "250 g",
+          "price": 360,
+          "mrp": 440,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "500 g",
+          "price": 684,
+          "mrp": 836,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "1 kg",
+          "price": 1026,
+          "mrp": 1254,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Dry Fruits & Cereals",
+      "name": "Premium California Almonds (Badam)",
+      "description": "Crunchy, 100% natural, vacuum-packed whole California almonds packed with protein, magnesium, and healthy fats.",
+      "image": "https://images.unsplash.com/photo-1508061252445-5350f3ab0a55?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "250 g",
+          "price": 420,
+          "mrp": 550,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "500 g",
+          "price": 798,
+          "mrp": 1045,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "1 kg",
+          "price": 1197,
+          "mrp": 1567,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Dry Fruits & Cereals",
+      "name": "Kellogg's Real Almond & Honey Corn Flakes",
+      "description": "Crispy golden corn flakes glazed with pure natural honey and enriched with real almond slices for energy all morning.",
+      "image": "https://images.unsplash.com/photo-1521483451569-e33803c0330c?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "475 g",
+          "price": 310,
+          "mrp": 375,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "750 g",
+          "price": 589,
+          "mrp": 713,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Baby Care",
+      "name": "Pampers All-Round Protection Pants (Large)",
+      "description": "Anti-rash lotion with Aloe Vera, 360-degree soft waist stretch and up to 12 hours of leak-proof dryness.",
+      "image": "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "Medium (64 pcs)",
+          "price": 799,
+          "mrp": 1099,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "Large (58 pcs)",
+          "price": 1518,
+          "mrp": 2088,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "XL (48 pcs)",
+          "price": 2277,
+          "mrp": 3132,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Baby Care",
+      "name": "Himalaya Gentle Baby Bath & Shampoo Combo",
+      "description": "No-tears formula infused with Chickpea and Fenugreek to gently soothe and nourish delicate baby skin and hair.",
+      "image": "https://images.unsplash.com/photo-1556228720-195a672e8a03?w=500&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "variants": [
+        {
+          "variant_name": "200 ml",
+          "price": 295,
+          "mrp": 370,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "400 ml",
+          "price": 561,
+          "mrp": 703,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Home & Kitchen",
+      "name": "Surf Excel Matic Front & Top Load Detergent Liquid",
+      "description": "Superior liquid formula penetrates deep into fabrics, removing tough stains in machine washes without residue.",
+      "image": "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "1 Litre",
+          "price": 410,
+          "mrp": 495,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "2 Litres",
+          "price": 779,
+          "mrp": 941,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "3.2 Litres",
+          "price": 1168,
+          "mrp": 1411,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Home & Kitchen",
+      "name": "Comfort Morning Fresh Fabric Conditioner",
+      "description": "Leaves clothes soft, smooth, with a refreshing floral scent that lasts for up to 14 days.",
+      "image": "https://images.unsplash.com/photo-1610557892470-55d9e80c0bce?w=500&auto=format&fit=crop&q=80",
+      "is_featured": false,
+      "variants": [
+        {
+          "variant_name": "860 ml",
+          "price": 215,
+          "mrp": 260,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "1.6 L",
+          "price": 409,
+          "mrp": 494,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Packaged Food",
+      "name": "Haldiram's Nagpur Bhujia Sev",
+      "description": "Crispy and spicy gram flour noodles seasoned with moth bean flour, cloves, and premium spices. Perfect tea snack.",
+      "image": "https://images.unsplash.com/photo-1599490659213-e2b9527bd087?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "200 g",
+          "price": 110,
+          "mrp": 130,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "400 g",
+          "price": 209,
+          "mrp": 247,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "1 kg",
+          "price": 313,
+          "mrp": 370,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Packaged Food",
+      "name": "Maggi 2-Minute Special Masala Noodles (Pack of 12)",
+      "description": "The beloved Indian favorite made with roasted blend of 20 spices and herbs for authentic aroma and irresistible taste.",
+      "image": "https://images.unsplash.com/photo-1612927601601-6638404737ce?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "Pack of 4",
+          "price": 168,
+          "mrp": 192,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "Pack of 12",
+          "price": 319,
+          "mrp": 365,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Dairy, Bread & Frozen",
+      "name": "Amul Salted Butter",
+      "description": "Pasteurized butter made from pure milk fat. Spread over bread, parathas, or bake rich culinary delights.",
+      "image": "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "100 g",
+          "price": 275,
+          "mrp": 295,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "500 g",
+          "price": 523,
+          "mrp": 561,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Bakery & Biscuits",
+      "name": "Cadbury Celebrations Rich Chocolate Gift Box",
+      "description": "Contains Cadbury Dairy Milk, 5 Star, and Gems. Ideal for festive gifting, celebrations, and sweet moments.",
+      "image": "https://images.unsplash.com/photo-1549007994-cb92caebd54b?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "130 g",
+          "price": 185,
+          "mrp": 225,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "281 g",
+          "price": 352,
+          "mrp": 428,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Personal Care",
+      "name": "Dettol Liquid Handwash Refill",
+      "description": "Offers 100% better protection from illness-causing germs while keeping hands moisturized with gentle scent.",
+      "image": "https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "750 ml Pouch",
+          "price": 145,
+          "mrp": 180,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "1500 ml Jar",
+          "price": 276,
+          "mrp": 342,
+          "stock_quantity": 50
+        }
+      ]
+    },
+    {
+      "category": "Atta, Rice & Dal",
+      "name": "Daawat Rozana Super Basmati Rice",
+      "description": "Long grain fragrant Basmati rice, perfect for everyday biryani, pulao, and fried rice meals.",
+      "image": "https://images.unsplash.com/photo-1536304993881-ff6e9eefa2a6?w=500&auto=format&fit=crop&q=80",
+      "is_featured": true,
+      "variants": [
+        {
+          "variant_name": "1 kg",
+          "price": 360,
+          "mrp": 450,
+          "stock_quantity": 50
+        },
+        {
+          "variant_name": "5 kg Bag",
+          "price": 684,
+          "mrp": 855,
+          "stock_quantity": 50
+        }
+      ]
+    }
+  ]
+}

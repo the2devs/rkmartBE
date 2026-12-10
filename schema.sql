@@ -26,7 +26,7 @@ CREATE TABLE IF NOT EXISTS addresses (
 CREATE TABLE IF NOT EXISTS categories (
   id INT PRIMARY KEY AUTO_INCREMENT,
   name VARCHAR(100) NOT NULL UNIQUE,
-  image VARCHAR(255)
+  image VARCHAR(500)
 ) ENGINE=InnoDB;
 
 CREATE TABLE IF NOT EXISTS products (
@@ -34,8 +34,10 @@ CREATE TABLE IF NOT EXISTS products (
   category_id INT,
   name VARCHAR(255) NOT NULL,
   description TEXT,
-  image VARCHAR(255),
+  image VARCHAR(500),
   is_featured BOOLEAN NOT NULL DEFAULT FALSE,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   CONSTRAINT fk_products_category FOREIGN KEY (category_id) REFERENCES categories(id) ON DELETE SET NULL,
   INDEX idx_products_category (category_id)
 ) ENGINE=InnoDB;
@@ -45,6 +47,7 @@ CREATE TABLE IF NOT EXISTS product_variants (
   product_id INT NOT NULL,
   variant_name VARCHAR(50) NOT NULL,
   price DECIMAL(10,2) NOT NULL,
+  mrp DECIMAL(10,2) NULL,
   stock_quantity INT NOT NULL DEFAULT 0,
   CONSTRAINT fk_variants_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE,
   INDEX idx_variants_product (product_id)
@@ -73,9 +76,20 @@ CREATE TABLE IF NOT EXISTS orders (
   id INT PRIMARY KEY AUTO_INCREMENT,
   user_id INT NOT NULL,
   shipping_address TEXT NOT NULL,
+  subtotal DECIMAL(10,2) NOT NULL DEFAULT 0,
+  delivery_fee DECIMAL(10,2) NOT NULL DEFAULT 0,
+  handling_fee DECIMAL(10,2) NOT NULL DEFAULT 0,
+  discount DECIMAL(10,2) NOT NULL DEFAULT 0,
+  coupon_code VARCHAR(30) NULL,
   total_amount DECIMAL(10,2) NOT NULL,
-  status ENUM('pending', 'approved', 'rejected') NOT NULL DEFAULT 'pending',
+  payment_method VARCHAR(20) NOT NULL DEFAULT 'COD',
+  status ENUM('pending', 'approved', 'out_for_delivery', 'delivered', 'rejected', 'cancelled') NOT NULL DEFAULT 'pending',
+  admin_note VARCHAR(255) NULL,
+  eta_at TIMESTAMP NULL,
+  approved_at TIMESTAMP NULL,
+  delivered_at TIMESTAMP NULL,
   created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users(id),
   INDEX idx_orders_user (user_id),
   INDEX idx_orders_status (status)

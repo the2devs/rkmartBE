@@ -3,7 +3,22 @@ const auth = require('../middleware/authMiddleware');
 const admin = require('../middleware/adminMiddleware');
 const controller = require('../controllers/adminController');
 router.use(auth, admin);
+
+router.get('/stats', controller.getStats);
+
 router.get('/orders', controller.getOrders);
+router.put('/orders/:id/status', controller.updateOrderStatus);
 router.put('/orders/:id/approve', controller.approveOrder);
 router.put('/orders/:id/reject', controller.rejectOrder);
+
+router.get('/products', controller.getProducts);
+router.post('/products', controller.createProduct);
+router.put('/products/:id', controller.updateProduct);
+router.delete('/products/:id', controller.deleteProduct);
+
+router.post('/categories', controller.createCategory);
+router.put('/categories/:id', controller.updateCategory);
+router.delete('/categories/:id', controller.deleteCategory);
+
+router.get('/users', controller.getUsers);
 module.exports = router;

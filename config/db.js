@@ -10,7 +10,11 @@ const pool = mysql.createPool({
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
-  decimalNumbers: true
+  decimalNumbers: true,
+  timezone: 'Z'
 });
+
+// Keep every connection on UTC so order timestamps (and the 30-minute ETA) are unambiguous.
+pool.pool.on('connection', (connection) => connection.query("SET time_zone = '+00:00'"));
 
 module.exports = pool;
