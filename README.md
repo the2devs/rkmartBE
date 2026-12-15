@@ -4,16 +4,19 @@ Express/MySQL REST API for a quick-commerce storefront.
 
 ## Setup
 
-1. Copy `.env.example` to `.env`; set the MySQL credentials, a long random `JWT_SECRET`, and `ADMIN_PHONE` / `ADMIN_PASSWORD` (the admin panel login).
-2. Install, create the tables + admin account (add `-- --sample` for a demo catalog), and start:
+1. Create the `rkmart` database and a dedicated MySQL app user with `SELECT`, `INSERT`, `UPDATE`, and `DELETE` privileges on `rkmart.*`. Copy `.env.example` to `.env`, set that user's credentials, a random `JWT_SECRET` of at least 32 characters, and the admin phone/password.
+2. Install dependencies, then run setup with a temporary DDL-capable MySQL account (`DB_SETUP_USER` / `DB_SETUP_PASSWORD`) to create or migrate tables and create the admin account. Add `-- --sample` to load a demo catalog if the shop is empty:
 
    ```sh
    npm install
+   # Supply DB_SETUP_USER and DB_SETUP_PASSWORD in the process environment.
    npm run setup -- --sample
    npm start
    ```
 
-The default URL is `http://localhost:3000`. `GET /api/health` verifies the server.
+The setup command applies additive migrations to older RK Mart schemas and preserves existing rows. Setup credentials are optional in `.env`; when omitted, setup uses `DB_USER` / `DB_PASSWORD`, which must have the required DDL privileges. The API itself uses only the app user's database credentials.
+
+Start the API from this directory so it loads this directory's `.env`. The default URL is `http://localhost:3000`. `GET /api/health` verifies the server.
 
 ## Endpoints
 
