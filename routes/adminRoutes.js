@@ -2,9 +2,11 @@ const router = require('express').Router();
 const auth = require('../middleware/authMiddleware');
 const admin = require('../middleware/adminMiddleware');
 const controller = require('../controllers/adminController');
+const { uploadImage } = require('../controllers/uploadController');
 router.use(auth, admin);
 
 router.get('/stats', controller.getStats);
+router.post('/upload', uploadImage);
 
 router.get('/orders', controller.getOrders);
 router.put('/orders/:id/status', controller.updateOrderStatus);

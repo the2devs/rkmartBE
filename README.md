@@ -38,6 +38,7 @@ Send the JWT returned by login as `Authorization: Bearer <token>`.
   - allowed moves: pending → approved/rejected, approved → out_for_delivery/rejected, out_for_delivery → delivered. Rejecting restores stock.
 - `GET/POST /api/admin/products`, `PUT/DELETE /api/admin/products/:id` (body includes `variants: [{id?, variant_name, price, mrp?, stock_quantity}]`)
 - `POST /api/admin/categories`, `PUT/DELETE /api/admin/categories/:id`
+- `POST /api/admin/upload` (multipart field `image`; JPG/PNG/WEBP/GIF up to 5 MB, returns `{ url }` like `/uploads/<name>`; files are served from `/uploads/...`)
 - `GET /api/admin/users`
 
 Business rules (fees, coupons, delivery promise) live in `config/store.js`.
