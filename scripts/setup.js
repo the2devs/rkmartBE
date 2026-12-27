@@ -69,14 +69,28 @@ async function main() {
   const dbName = process.env.DB_NAME || 'rkmart';
   if (!/^[A-Za-z0-9_]+$/.test(dbName)) throw new Error('DB_NAME may only contain letters, numbers and underscores');
 
-  const connection = await mysql.createConnection({
+  const connectionOptions = {
     host: process.env.DB_HOST || 'localhost',
     port: Number(process.env.DB_PORT || 3306),
     user: process.env.DB_SETUP_USER || process.env.DB_USER || 'root',
     password: process.env.DB_SETUP_PASSWORD ?? process.env.DB_PASSWORD ?? '',
-    database: dbName,
-    multipleStatements: true
-  });
+    multipleStatements: true,
+    connectTimeout: 10000
+  };
+
+  // Hosted MySQL usually has the database pre-created. On a fresh server (e.g. Easypanel) it may not
+  // exist yet, so create it when missing (needs a user that is allowed to, such as root).
+  let connection;
+  try {
+    connection = await mysql.createConnection({ ...connectionOptions, database: dbName });
+  } catch (error) {
+    if (error.code !== 'ER_BAD_DB_ERROR') throw error;
+    const admin = await mysql.createConnection(connectionOptions);
+    await admin.query(`CREATE DATABASE \`${dbName}\` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
+    await admin.end();
+    console.log(`Created database "${dbName}".`);
+    connection = await mysql.createConnection({ ...connectionOptions, database: dbName });
+  }
 
   try {
     const schema = fs.readFileSync(path.join(__dirname, '..', 'schema.sql'), 'utf8')
