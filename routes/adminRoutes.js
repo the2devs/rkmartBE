@@ -2,6 +2,7 @@ const router = require('express').Router();
 const auth = require('../middleware/authMiddleware');
 const admin = require('../middleware/adminMiddleware');
 const controller = require('../controllers/adminController');
+const offers = require('../controllers/offerController');
 const { uploadImage } = require('../controllers/uploadController');
 router.use(auth, admin);
 
@@ -21,6 +22,11 @@ router.delete('/products/:id', controller.deleteProduct);
 router.post('/categories', controller.createCategory);
 router.put('/categories/:id', controller.updateCategory);
 router.delete('/categories/:id', controller.deleteCategory);
+
+router.get('/offers', offers.listOffers);
+router.post('/offers', offers.createOffer);
+router.put('/offers/:id', offers.updateOffer);
+router.delete('/offers/:id', offers.deleteOffer);
 
 router.get('/users', controller.getUsers);
 module.exports = router;

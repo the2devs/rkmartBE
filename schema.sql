@@ -107,3 +107,24 @@ CREATE TABLE IF NOT EXISTS order_items (
   CONSTRAINT fk_order_items_order FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
   INDEX idx_order_items_order (order_id)
 ) ENGINE=InnoDB;
+
+-- Promotional offers shown in the storefront's "Flash Deals" banner. The admin schedules them.
+CREATE TABLE IF NOT EXISTS offers (
+  id INT PRIMARY KEY AUTO_INCREMENT,
+  title VARCHAR(100) NOT NULL,
+  badge VARCHAR(30) NOT NULL DEFAULT 'TODAY''S SPECIAL',
+  subtitle VARCHAR(60) NULL,
+  starts_at DATETIME NOT NULL,
+  ends_at DATETIME NOT NULL,
+  is_active BOOLEAN NOT NULL DEFAULT TRUE,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_offers_window (is_active, starts_at, ends_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS offer_products (
+  offer_id INT NOT NULL,
+  product_id INT NOT NULL,
+  PRIMARY KEY (offer_id, product_id),
+  CONSTRAINT fk_offer_products_offer FOREIGN KEY (offer_id) REFERENCES offers(id) ON DELETE CASCADE,
+  CONSTRAINT fk_offer_products_product FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
