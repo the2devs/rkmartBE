@@ -19,6 +19,7 @@ function detectImageType(buf) {
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: MAX_BYTES, files: 1 } }).single('image');
 
 exports.UPLOAD_DIR = UPLOAD_DIR;
+exports.detectImageType = detectImageType;
 
 exports.uploadImage = (req, res, next) => {
   upload(req, res, async (error) => {
