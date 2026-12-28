@@ -65,7 +65,7 @@ exports.checkout = async (req, res) => {
       subtotal += Number(variant.price) * item.quantity;
     }
 
-    const deliveryFee = store.DELIVERY_FEE;
+    const deliveryFee = subtotal >= store.FREE_DELIVERY_THRESHOLD ? 0 : store.DELIVERY_FEE;
     const handlingFee = store.HANDLING_FEE;
     const discount = coupon ? Math.min(coupon.discount, subtotal) : 0;
     const total = subtotal + deliveryFee + handlingFee - discount;
