@@ -1,9 +1,8 @@
 const fs = require('fs');
 const path = require('path');
-const crypto = require('crypto');
 const multer = require('multer');
 
-const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, '..', 'uploads');
+const { UPLOAD_DIR, LIBRARY_DIR, cleanName, uniqueName } = require('../lib/imageStore');
 const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
 
 // Work out the real file type from the first bytes, so a renamed .exe/.html/.svg cannot sneak in.
@@ -31,10 +30,19 @@ exports.uploadImage = (req, res, next) => {
     const type = detectImageType(req.file.buffer);
     if (!type) return res.status(400).json({ message: 'Only JPG, PNG, WEBP or GIF images are allowed.' });
     try {
-      await fs.promises.mkdir(UPLOAD_DIR, { recursive: true });
-      const name = `${Date.now()}-${crypto.randomBytes(8).toString('hex')}.${type}`;
-      await fs.promises.writeFile(path.join(UPLOAD_DIR, name), req.file.buffer);
-      return res.status(201).json({ url: `/uploads/${name}` });
+      // Same folder as the bulk "Image library", so every photo is in one place that can be reviewed and cleaned up.
+      await fs.promises.mkdir(LIBRARY_DIR, { recursive: true });
+      let name;
+      for (let attempt = 0; ; attempt += 1) {
+        name = uniqueName(LIBRARY_DIR, cleanName(req.file.originalname, type));
+        try {
+          await fs.promises.writeFile(path.join(LIBRARY_DIR, name), req.file.buffer, { flag: 'wx' }); // never overwrite
+          break;
+        } catch (e) {
+          if (e.code !== 'EEXIST' || attempt >= 5) throw e; // two uploads picked the same name at once: pick again
+        }
+      }
+      return res.status(201).json({ url: `/uploads/library/${name}` });
     } catch (err) {
       return next(err);
     }

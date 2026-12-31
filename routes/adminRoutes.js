@@ -13,7 +13,9 @@ router.get('/stats', controller.getStats);
 router.post('/upload', uploadImage);
 router.get('/images', library.getImages);
 router.post('/images', library.uploadImages);
-router.delete('/images/:name', library.deleteImage);
+router.delete('/images/unused', library.deleteUnused);
+router.post('/images/cleanup', library.cleanup);
+router.delete('/images', library.deleteImage);
 
 router.get('/orders', controller.getOrders);
 router.put('/orders/:id/status', controller.updateOrderStatus);

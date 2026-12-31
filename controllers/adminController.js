@@ -1,6 +1,7 @@
 const pool = require('../config/db');
 const { TRANSITIONS, ORDER_STATUSES, ORDER_COLUMNS, attachItems, restoreStock } = require('../lib/orders');
 const { attachVariants, PRODUCT_FIELDS } = require('./productController');
+const { deleteIfUnused } = require('../lib/imageStore');
 
 function httpError(statusCode, message) {
   return Object.assign(new Error(message), { statusCode });
@@ -175,9 +176,12 @@ exports.createProduct = async (req, res) => {
 exports.updateProduct = async (req, res) => {
   const id = Number(req.params.id);
   const p = cleanProduct(req.body);
+  let oldImage = null;
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
+    const [[before]] = await connection.query('SELECT image FROM products WHERE id = ?', [id]);
+    oldImage = before?.image || null;
     const [result] = await connection.query(
       'UPDATE products SET category_id = ?, name = ?, description = ?, image = ?, is_featured = ?, is_active = ? WHERE id = ?',
       [p.categoryId, p.name, p.description, p.image, p.isFeatured, p.isActive, id]
@@ -202,6 +206,8 @@ exports.updateProduct = async (req, res) => {
       await connection.query('DELETE FROM product_variants WHERE id = ?', [variantId]);
     }
     await connection.commit();
+    // The photo was replaced or removed: free its storage (kept if another product/category still uses it).
+    if (oldImage && oldImage !== p.image) await deleteIfUnused(oldImage);
     return res.json({ message: 'Product updated' });
   } catch (error) {
     await connection.rollback();
@@ -215,10 +221,12 @@ exports.deleteProduct = async (req, res) => {
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
+    const [[before]] = await connection.query('SELECT image FROM products WHERE id = ?', [req.params.id]);
     await connection.query('DELETE FROM cart_items WHERE product_id = ?', [req.params.id]);
     const [result] = await connection.query('DELETE FROM products WHERE id = ?', [req.params.id]);
     if (!result.affectedRows) throw httpError(404, 'Product not found');
     await connection.commit();
+    if (before?.image) await deleteIfUnused(before.image);
     return res.json({ message: 'Product deleted' });
   } catch (error) {
     await connection.rollback();
@@ -252,16 +260,20 @@ exports.createCategory = async (req, res) => {
 exports.updateCategory = async (req, res) => {
   const c = cleanCategory(req.body);
   try {
+    const [[before]] = await pool.query('SELECT image FROM categories WHERE id = ?', [req.params.id]);
     const [result] = await pool.query('UPDATE categories SET name = ?, image = ? WHERE id = ?', [c.name, c.image, req.params.id]);
     if (!result.affectedRows) throw httpError(404, 'Category not found');
+    if (before?.image && before.image !== c.image) await deleteIfUnused(before.image);
     return res.json({ message: 'Category updated' });
   } catch (error) { return duplicateAware(error); }
 };
 
 exports.deleteCategory = async (req, res) => {
   // Products stay (the foreign key sets their category to empty), they just become uncategorised.
+  const [[before]] = await pool.query('SELECT image FROM categories WHERE id = ?', [req.params.id]);
   const [result] = await pool.query('DELETE FROM categories WHERE id = ?', [req.params.id]);
   if (!result.affectedRows) throw httpError(404, 'Category not found');
+  if (before?.image) await deleteIfUnused(before.image);
   return res.json({ message: 'Category deleted' });
 };
 

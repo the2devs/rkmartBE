@@ -2,6 +2,7 @@ const ExcelJS = require('exceljs');
 const multer = require('multer');
 const pool = require('../config/db');
 const { listLibrary } = require('./libraryController');
+const { deleteManyIfUnused } = require('../lib/imageStore');
 
 const MAX_BYTES = 5 * 1024 * 1024;
 const MAX_ROWS = 5000;
@@ -96,7 +97,7 @@ async function buildPlan(rows, connection) {
     groups.get(key).rows.push(r);
   }
 
-  const [products] = await connection.query('SELECT id, name, category_id FROM products');
+  const [products] = await connection.query('SELECT id, name, category_id, image FROM products');
   const [categories] = await connection.query('SELECT id, name FROM categories');
   const [variants] = await connection.query('SELECT id, product_id, variant_name FROM product_variants');
   const catByName = new Map(categories.map((c) => [c.name.toLowerCase(), c]));
@@ -181,6 +182,7 @@ async function buildPlan(rows, connection) {
     plan.push({
       action: existing ? 'update' : 'create',
       existingId: existing?.id || null,
+      oldImage: existing?.image || null,
       name,
       categoryName,
       description: first('description'),
@@ -213,6 +215,7 @@ function summarize(result, rowCount) {
 }
 
 async function applyPlan(connection, result) {
+  const replacedImages = [];
   const catByName = new Map(result.catByName);
   for (const name of result.newCategories) {
     const [r] = await connection.query('INSERT INTO categories (name) VALUES (?)', [name]);
@@ -235,7 +238,7 @@ async function applyPlan(connection, result) {
       if (p.name) add('name', p.name);
       if (categoryId !== undefined) add('category_id', categoryId);
       if (p.description) add('description', p.description);
-      if (p.image) add('image', p.image);
+      if (p.image) { add('image', p.image); if (p.oldImage && p.oldImage !== p.image) replacedImages.push(p.oldImage); }
       if (p.visible !== undefined) add('is_active', p.visible);
       if (p.featured !== undefined) add('is_featured', p.featured);
       if (sets.length) await connection.query(`UPDATE products SET ${sets.join(', ')} WHERE id = ?`, [...vals, productId]);
@@ -254,6 +257,7 @@ async function applyPlan(connection, result) {
       }
     }
   }
+  return replacedImages;
 }
 
 // POST /admin/products/import            -> imports
@@ -273,8 +277,10 @@ exports.importProducts = (req, res, next) => {
       connection = await pool.getConnection();
       await connection.beginTransaction();
       const result = await buildPlan(rows, connection);
-      if (!dryRun && result.plan.length) await applyPlan(connection, result);
+      let replaced = [];
+      if (!dryRun && result.plan.length) replaced = await applyPlan(connection, result);
       if (dryRun) await connection.rollback(); else await connection.commit();
+      if (replaced.length) await deleteManyIfUnused(replaced); // photos the sheet swapped out, once nothing uses them
       return res.json({ dry_run: dryRun, ...summarize(result, rows.length) });
     } catch (error) {
       if (connection) await connection.rollback().catch(() => {});
