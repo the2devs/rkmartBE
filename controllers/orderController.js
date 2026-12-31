@@ -26,6 +26,7 @@ exports.checkout = async (req, res) => {
 
   let coupon = null;
   if (couponCode) {
+    if (!Object.keys(store.COUPONS).length) throw httpError(400, 'Coupons are not available right now. Please remove the coupon and place your order again.');
     coupon = store.COUPONS[String(couponCode).trim().toUpperCase()];
     if (!coupon) throw httpError(400, 'Invalid coupon code');
   }
