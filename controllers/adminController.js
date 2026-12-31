@@ -36,23 +36,41 @@ exports.getStats = async (req, res) => {
 exports.getOrders = async (req, res) => {
   const conditions = [];
   const params = [];
-  if (req.query.status) {
-    if (!ORDER_STATUSES.includes(req.query.status)) throw httpError(400, 'Unknown status filter');
-    conditions.push('o.status = ?');
-    params.push(req.query.status);
-  }
   const search = String(req.query.q || '').trim();
   if (search) {
     conditions.push('(o.id = ? OR u.phone LIKE ? OR u.name LIKE ?)');
     params.push(Number(search) || 0, `%${search}%`, `%${search}%`);
   }
+  const searchWhere = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
+
+  // Per-status totals (respecting the search box) for the filter tabs.
+  const [countRows] = await pool.query(
+    `SELECT o.status, COUNT(*) AS n FROM orders o JOIN users u ON u.id = o.user_id ${searchWhere} GROUP BY o.status`, params
+  );
+  const counts = Object.fromEntries(ORDER_STATUSES.map((s) => [s, 0]));
+  for (const row of countRows) counts[row.status] = Number(row.n);
+  counts.all = Object.values(counts).reduce((sum, n) => sum + n, 0);
+
+  const filterParams = [...params];
+  const filterConditions = [...conditions];
+  if (req.query.status) {
+    if (!ORDER_STATUSES.includes(req.query.status)) throw httpError(400, 'Unknown status filter');
+    filterConditions.push('o.status = ?');
+    filterParams.push(req.query.status);
+  }
+  const total = req.query.status ? counts[req.query.status] : counts.all;
+
+  const limit = Math.min(100, Math.max(1, parseInt(req.query.limit, 10) || 10));
+  const pages = Math.max(1, Math.ceil(total / limit));
+  const page = Math.min(pages, Math.max(1, parseInt(req.query.page, 10) || 1)); // never past the last page
+
   const [orders] = await pool.query(
     `SELECT ${ORDER_COLUMNS}, u.phone, u.name AS user_name, u.email
      FROM orders o JOIN users u ON u.id = o.user_id
-     ${conditions.length ? `WHERE ${conditions.join(' AND ')}` : ''}
-     ORDER BY o.created_at DESC, o.id DESC LIMIT 300`, params
+     ${filterConditions.length ? `WHERE ${filterConditions.join(' AND ')}` : ''}
+     ORDER BY o.created_at DESC, o.id DESC LIMIT ? OFFSET ?`, [...filterParams, limit, (page - 1) * limit]
   );
-  return res.json(await attachItems(orders));
+  return res.json({ orders: await attachItems(orders), total, page, pages, limit, counts });
 };
 
 async function changeStatus(orderId, nextStatus, note) {
